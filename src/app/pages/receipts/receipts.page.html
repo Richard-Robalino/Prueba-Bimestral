@@ -1,0 +1,23 @@
+<ion-header><ion-toolbar><ion-title>Galería de Recibos</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <ion-card color="warning" class="ion-padding">
+    <ion-icon name="shield-checkmark-outline"></ion-icon>
+    <b>Recibos Verificados</b>
+    <p>Todos los gastos incluyen foto del recibo para mayor control.</p>
+  </ion-card>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" *ngFor="let e of items">
+        <ion-card>
+          <img *ngIf="e.imgUri" [src]="e.imgUri" style="width:100%;height:140px;object-fit:cover;">
+          <ion-card-header>
+            <ion-card-title>{{ e.description }}</ion-card-title>
+            <ion-card-subtitle>{{ e.date | date:'dd MMM' }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content><b>${{ e.amount | number:'1.0-2' }}</b></ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

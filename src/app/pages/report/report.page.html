@@ -1,0 +1,23 @@
+<ion-header><ion-toolbar><ion-title>Reporte Mensual</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6"><ion-card class="ion-padding"><div>Total Gastos</div><h1>${{ total | number:'1.2-2' }}</h1></ion-card></ion-col>
+      <ion-col size="6"><ion-card class="ion-padding"><div>Promedio/día</div><h1>${{ perDay | number:'1.2-2' }}</h1></ion-card></ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-list>
+    <ion-item lines="full"><ion-label><b>Gastos por Categoría</b></ion-label></ion-item>
+    <ion-item *ngFor="let b of bars">
+      <ion-label>{{b.label}}</ion-label>
+      <ion-progress-bar [value]="b.value/Math.max(1,total)"></ion-progress-bar>
+      <ion-note slot="end">${{ b.value | number:'1.0-2' }}</ion-note>
+    </ion-item>
+  </ion-list>
+
+  <ion-list class="ion-margin-top">
+    <ion-item><ion-input label="Inicio" type="date" [(ngModel)]="start" (ionChange)="calc()"></ion-input></ion-item>
+    <ion-item><ion-input label="Fin" type="date" [(ngModel)]="end" (ionChange)="calc()"></ion-input></ion-item>
+  </ion-list>
+</ion-content>

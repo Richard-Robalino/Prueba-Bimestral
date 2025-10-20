@@ -1,0 +1,10 @@
+<ion-header><ion-toolbar><ion-title>Balance</ion-title></ion-toolbar></ion-header>
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let p of people">
+      <ion-label>{{p}}</ion-label>
+      <ion-badge [color]="sign(totals[p])">${{ totals[p] | number:'1.2-2' }}</ion-badge>
+    </ion-item>
+  </ion-list>
+  <ion-note color="medium">Positivo: te deben. Negativo: debes.</ion-note>
+</ion-content>

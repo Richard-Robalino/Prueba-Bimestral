@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inicio</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openNew()"><ion-icon name="add-circle-outline"></ion-icon> Nuevo Gasto</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card color="primary" class="ion-padding">
+    <h2>Total gastado</h2>
+    <h1>${{ total.toFixed(2) }}</h1>
+    <p>{{ monthISO | date:'LLLL yyyy' }}</p>
+  </ion-card>
+
+  <ion-list>
+    <ion-item lines="full">
+      <ion-label><b>Gastos Recientes</b></ion-label>
+      <ion-button slot="end" fill="clear" routerLink="/receipts">Ver todos</ion-button>
+    </ion-item>
+
+    <ion-item *ngFor="let g of recent">
+      <ion-label>
+        <h3>{{ g.description || 'Gasto' }}</h3>
+        <p>Pagado por {{ g.payer }} • {{ g.date | date:'dd MMM' }}</p>
+        <ion-chip *ngFor="let p of g.participants" color="medium" size="small">{{p[0]}}</ion-chip>
+        <ion-note *ngIf="g.verified" color="success"> Recibo verificado</ion-note>
+      </ion-label>
+      <ion-note slot="end">${{ g.amount | number:'1.0-2' }}</ion-note>
+    </ion-item>
+  </ion-list>
+</ion-content>
